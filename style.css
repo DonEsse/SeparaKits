@@ -1,0 +1,122 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #121212;
+    color: #f1f1f1;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Container central */
+.container {
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    height: 100vh;           /* Ocupa a altura total da tela */
+    flex-direction: column;  /* Para deixar título, botão e form empilhados */
+    padding: 20px;
+}
+
+/* Título */
+h1 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Botão de alternar tema */
+#toggle-theme {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #007bff;  /* azul */
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#toggle-theme:hover {
+    background: #0056b3; /* azul mais escuro */
+}
+
+/* Caixa do formulário */
+.form-box {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+    width: 350px;
+    text-align: center;
+}
+
+/* Campo de entrada */
+.form-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #2a2a2a;
+    color: white;
+}
+
+/* Botão principal */
+.form-box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background: #007bff; /* azul */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: 0.3s;
+}
+
+.form-box button:hover {
+    background: #0056b3;
+}
+
+/* Resultado */
+#resultado {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: left;
+}
+
+/* Tema claro */
+.light-theme {
+    background: #f1f1f1;
+    color: #121212;
+}
+
+.light-theme .form-box {
+    background: #fff;
+    color: #121212;
+}
+
+.light-theme .form-box input {
+    background: #e6e6e6;
+    color: black;
+}
+
+.light-theme #toggle-theme {
+    background: #0056b3; /* azul escuro no claro */
+    color: white;
+}
+
+.light-theme .form-box button {
+    background: #0056b3;
+    color: white;
+}
+
+.light-theme .form-box button:hover {
+    background: #003f7f;
+}
