@@ -4,21 +4,33 @@ function calcular() {
 
   if (isNaN(kits) || kits <= 0) {
       resultado.innerHTML = "<p style='color:red'>Digite um número válido!</p>";
+      resultado.classList.add("mostrar");
       return;
   }
 
-  // Cada kit = 1 equipamento
   const equipamentos = kits;
-  const antenas = kits; // 1 antena por equipamento
-  const conectores = kits * 2; // Exemplo: 2 conectores por kit
-  const caixasCabo = Math.floor(kits / 5); // Apenas múltiplos de 5
+  const antenas = kits;
+  const conectores = kits * 2;
+  const caixasCabo = Math.floor(kits / 5);
+  const metrosCabo = kits * 20;
 
-  resultado.innerHTML = `
-      <p> 📺 Equipamentos: <b>${equipamentos}</b></p>
-      <p> 📡 Antenas: <b>${antenas}</b></p>
+  let texto = `
+      <p>📺 Equipamentos: <b>${equipamentos}</b></p>
+      <p>📡 Antenas: <b>${antenas}</b></p>
       <p>🔌 Conectores: <b>${conectores}</b></p>
-      <p> 📦 Caixas de Cabo: <b>${caixasCabo}</b></p>
+      <p>🧵 Metragem de Cabo: <b>${metrosCabo} metros</b></p>
   `;
+
+  if (caixasCabo >= 1) {
+      texto += `<p>📦 Caixas de Cabo: <b>${caixasCabo}</b></p>`;
+  }
+
+  resultado.innerHTML = texto;
+
+  // Ativa animação do resultado
+  resultado.classList.remove("mostrar");
+  void resultado.offsetWidth; // Reinicia o CSS animation
+  resultado.classList.add("mostrar");
 }
 
 // Alternar tema
@@ -27,7 +39,6 @@ btnToggle.addEventListener('click', () => {
   document.body.classList.toggle('dark-theme');
   document.body.classList.toggle('light-theme');
 
-  // Troca ícone do botão
   if (document.body.classList.contains('dark-theme')) {
     btnToggle.textContent = "🌙";
   } else {
