@@ -1,4 +1,4 @@
-const CACHE_NAME = "separakits-cache-v2.1";
+const CACHE_NAME = "separakits-cache-v2";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
