@@ -10,6 +10,7 @@ function calcular() {
   // Cada kit = 1 equipamento
   const equipamentos = kits;
   const antenas = kits; // 1 antena por equipamento
+  const lnbf = kits; // 1 LNBF por equipamento
   const conectores = kits * 2; // 2 conectores por kit
   const caixasCabo = Math.floor(kits / 5); // Apenas múltiplos de 5
 
@@ -20,6 +21,7 @@ function calcular() {
   let texto = `
       <p>📺 Equipamentos: <b>${equipamentos}</b></p>
       <p>📡 Antenas: <b>${antenas}</b></p>
+      <p>📶 LNBF: <b>${lnbf}</b></p>
       <p>🔌 Conectores: <b>${conectores}</b></p>
       <p>🧵 Metragem de Cabo: <b>${metrosCabo} metros</b></p>
   `;
